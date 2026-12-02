@@ -2,7 +2,8 @@ import React from 'react';
 import { Phone, MapPin, Calendar, Clock } from 'lucide-react';
 import Logo from './Logo';
 import { useI18n } from '../i18n/LanguageProvider';
-import { homePath } from '../i18n/config';
+import { homePath, servicesPath, aboutPath, contactPath, faqPath, articlesIndexPath } from '../i18n/config';
+import { trackBookingOpen, trackPhoneClick } from '../lib/analytics';
 
 interface FooterProps {
   onOpenBooking: () => void;
@@ -26,11 +27,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
           <div className="lg:col-span-3 space-y-3">
             <h4 className="font-header text-sm font-bold text-white border-b border-[#0369A1] pb-2 inline-block">{t('footer.quick')}</h4>
             <ul className="font-sans space-y-2 text-xs text-slate-400 font-light">
-              <li><a href={`${homeHref}#home`} className="hover:text-[#38BDF8] transition-colors">{t('footer.home')}</a></li>
-              <li><a href={`${homeHref}#promotions`} className="hover:text-[#38BDF8] transition-colors">{t('footer.doctors')}</a></li>
-              <li><a href={`${homeHref}#services`} className="hover:text-[#38BDF8] transition-colors">{t('footer.services')}</a></li>
-              <li><a href={`${homeHref}#faq`} className="hover:text-[#38BDF8] transition-colors">{t('footer.faq')}</a></li>
-              <li><a href={`${homeHref}#contact`} className="hover:text-[#38BDF8] transition-colors">{t('footer.contact')}</a></li>
+              <li><a href={homeHref} className="hover:text-[#38BDF8] transition-colors">{t('footer.home')}</a></li>
+              <li><a href={aboutPath(lang)} className="hover:text-[#38BDF8] transition-colors">{t('footer.doctors')}</a></li>
+              <li><a href={servicesPath(lang)} className="hover:text-[#38BDF8] transition-colors">{t('footer.services')}</a></li>
+              <li><a href={articlesIndexPath(lang)} className="hover:text-[#38BDF8] transition-colors">{t('nav.articles')}</a></li>
+              <li><a href={faqPath(lang)} className="hover:text-[#38BDF8] transition-colors">{t('footer.faq')}</a></li>
+              <li><a href={contactPath(lang)} className="hover:text-[#38BDF8] transition-colors">{t('footer.contact')}</a></li>
             </ul>
           </div>
 
@@ -40,16 +42,16 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
               <div className="flex items-center gap-2 flex-wrap" dir="ltr">
                 <Phone className="w-3.5 h-3.5 text-[#38BDF8]" />
                 <span>{t('footer.landlines')}</span>
-                <span className="font-mono text-white">{clinic.phone1Display}</span>
+                <a href={`tel:${clinic.phone1}`} onClick={() => trackPhoneClick('footer', clinic.phone1)} className="font-mono text-white hover:text-[#38BDF8] transition-colors">{clinic.phone1Display}</a>
                 <span>-</span>
-                <span className="font-mono text-white">{clinic.phone2Display}</span>
+                <a href={`tel:${clinic.phone2}`} onClick={() => trackPhoneClick('footer', clinic.phone2)} className="font-mono text-white hover:text-[#38BDF8] transition-colors">{clinic.phone2Display}</a>
               </div>
               <div className="flex items-center gap-2 flex-wrap" dir="ltr">
                 <Phone className="w-3.5 h-3.5 text-[#0369A1]" />
                 <span>{t('footer.mobiles')}</span>
-                <span className="font-mono text-white">{clinic.mobile1Display}</span>
+                <a href={`tel:${clinic.mobile1}`} onClick={() => trackPhoneClick('footer', clinic.mobile1)} className="font-mono text-white hover:text-[#38BDF8] transition-colors">{clinic.mobile1Display}</a>
                 <span>-</span>
-                <span className="font-mono text-white">{clinic.mobile2Display}</span>
+                <a href={`tel:${clinic.mobile2}`} onClick={() => trackPhoneClick('footer', clinic.mobile2)} className="font-mono text-white hover:text-[#38BDF8] transition-colors">{clinic.mobile2Display}</a>
               </div>
               <div className="flex items-start gap-2">
                 <MapPin className="w-3.5 h-3.5 text-[#38BDF8] flex-shrink-0 mt-0.5" />
@@ -62,8 +64,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
             </div>
             <div className="pt-2">
               <button
-                onClick={onOpenBooking}
-                className="font-header w-full py-2.5 px-4 rounded-xl bg-[#0C4A6E] hover:bg-[#0369A1] text-white text-xs font-bold transition-all text-center flex items-center justify-center gap-2"
+                onClick={() => { trackBookingOpen('footer'); onOpenBooking(); }}
+                className="font-header w-full py-2.5 px-4 rounded-xl bg-[#0C4A6E] hover:bg-[#0369A1] text-white text-xs font-bold transition-all text-center flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Calendar className="w-3.5 h-3.5 text-[#38BDF8]" />
                 <span>{t('footer.book')}</span>

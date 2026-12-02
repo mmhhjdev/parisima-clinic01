@@ -41,7 +41,11 @@ const esc = (s: string) =>
 const inline = (s: string) =>
   esc(s)
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    .replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/(?!\/))[^)\s]*)\)/g, (_, label: string, url: string) =>
+      /^https?:\/\//.test(url)
+        ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`
+        : `<a href="${url}">${label}</a>`,
+    );
 
 const blocksToHtml = (blocks: Block[], articleSlug?: string) => {
   const imageSet = articleSlug ? ARTICLE_INLINE_IMAGES[articleSlug] : undefined;
@@ -74,7 +78,7 @@ const blocksToHtml = (blocks: Block[], articleSlug?: string) => {
     else if (b.type === 'table') html.push(`<div class="my-6 overflow-x-auto"><table><thead><tr>${b.headers.map((c) => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
     else {
       const tag = b.type === 'ol' ? 'ol' : 'ul';
-      html.push(`<${tag}>${('items' in b ? b.items : []).map((i) => `<li>${inline(i)}</li>`)}.join('')}</${tag}>`);
+      html.push(`<${tag}>${('items' in b ? b.items : []).map((i) => `<li>${inline(i)}</li>`).join('')}</${tag}>`);
     }
   }
   if (imageSet && used.size < 2) {
@@ -151,6 +155,7 @@ function subPathFor(l: Lang, key: string): string {
   if (key === 'services') return servicesPath(l);
   if (key === 'about') return aboutPath(l);
   if (key === 'contact') return contactPath(l);
+  if (key === 'faq') return faqPath(l);
   return servicePath(l, key.replace(/^service:/, ''));
 }
 function subAlts(key: string): Record<Lang, string> {
@@ -227,8 +232,23 @@ const REDIRECTS: { lang: Lang; from: string; to: string | null }[] = [
   { lang: 'fa', from: 'eczema-treatment-in-adults', to: 'eczema-dry-sensitive-skin' },
   { lang: 'fa', from: 'causes-of-adult-acne', to: 'adult-acne-causes-treatment' },
   { lang: 'fa', from: 'what-is-skin-laser-therapy-guide', to: 'what-is-skin-laser-therapy' },
+  { lang: 'fa', from: 'difference-between-botox-and-filler', to: 'botox-vs-filler-comparison' },
+  { lang: 'fa', from: 'mesotherapy-benefits-for-hair-loss', to: 'what-is-hair-mesotherapy' },
+  { lang: 'fa', from: 'fractional-laser-skin-guide', to: 'what-is-skin-laser-therapy' },
+  { lang: 'fa', from: 'russian-lip-filler-guide', to: 'how-long-does-lip-filler-last' },
+  { lang: 'fa', from: 'glp1-anesthesia-risk', to: null },
   { lang: 'ar', from: 'adult-acne-causes-and-treatment', to: null },
+  { lang: 'ar', from: 'difference-between-botox-and-filler', to: null },
+  { lang: 'ar', from: 'mesotherapy-benefits-for-hair-loss', to: null },
+  { lang: 'ar', from: 'fractional-laser-skin-guide', to: null },
+  { lang: 'ar', from: 'russian-lip-filler-guide', to: null },
+  { lang: 'ar', from: 'glp1-anesthesia-risk', to: null },
   { lang: 'en', from: 'adult-acne-causes-and-treatment', to: null },
+  { lang: 'en', from: 'difference-between-botox-and-filler', to: null },
+  { lang: 'en', from: 'mesotherapy-benefits-for-hair-loss', to: null },
+  { lang: 'en', from: 'fractional-laser-skin-guide', to: null },
+  { lang: 'en', from: 'russian-lip-filler-guide', to: null },
+  { lang: 'en', from: 'glp1-anesthesia-risk', to: null },
 ];
 
 function writeFileSafe(urlPath: string, content: string) {
@@ -329,34 +349,108 @@ function main() {
     const mapQ = encodeURIComponent(c0.addressShort + ' ' + c0.name);
     const mapHref = clinicMapsUrl(c0.addressShort + ' ' + c0.name);
 
-    // فهرست خدمات
+    const breadcrumbLd = (items: [string, string][]) => ({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: items.map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: absoluteUrl(href) })),
+    });
+
+    // فهرست خدمات (دسته‌بندی‌شده در ۳ محور تخصصی)
+    const servicesCrumbs: [string, string][] = [homeCrumb, [pageT(lang, 'services'), servicesPath(lang)]];
+    const pillars: { key: 'dermatology' | 'hair' | 'aesthetics'; titleKey: string; descKey: string }[] = [
+      { key: 'dermatology', titleKey: 'pillarDermatology', descKey: 'pillarDermatologyDesc' },
+      { key: 'hair', titleKey: 'pillarHair', descKey: 'pillarHairDesc' },
+      { key: 'aesthetics', titleKey: 'pillarAesthetics', descKey: 'pillarAestheticsDesc' },
+    ];
+    const servicesIndexBody = `${crumbHtml(servicesCrumbs)}<h1>${esc(pageT(lang, 'servicesTitle'))}</h1><p>${esc(pageT(lang, 'servicesDesc'))}</p>${pillars
+      .map((pillar) => {
+        const items = content.services.filter((s) => s.pillar === pillar.key);
+        if (!items.length) return '';
+        return `<section id="${pillar.key}"><h2>${esc(pageT(lang, pillar.titleKey))}</h2><p>${esc(pageT(lang, pillar.descKey))}</p><ul>${items
+          .map((s) => `<li><a href="${servicePath(lang, s.slug)}">${esc(s.title)}</a> — ${esc(s.shortDescription)}</li>`)
+          .join('')}</ul></section>`;
+      })
+      .join('')}`;
     subPages.push({
       key: 'services',
       path: servicesPath(lang),
       title: `${pageT(lang, 'servicesTitle')} | ${c0.shortName}`,
       desc: pageT(lang, 'servicesDesc'),
       image: absoluteUrl('/logo.png'),
-      crumbs: [homeCrumb, [pageT(lang, 'services'), servicesPath(lang)]],
-      body: `${crumbHtml([homeCrumb, [pageT(lang, 'services'), servicesPath(lang)]])}<h1>${esc(pageT(lang, 'servicesTitle'))}</h1><p>${esc(pageT(lang, 'servicesDesc'))}</p><ul>${content.services
-        .map((s) => `<li><a href="${servicePath(lang, s.slug)}">${esc(s.title)}</a> — ${esc(s.shortDescription)}</li>`)
-        .join('')}</ul>`,
-      ld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: pageT(lang, 'servicesTitle'), url: absoluteUrl(servicesPath(lang)), inLanguage: meta.htmlLang }],
+      crumbs: servicesCrumbs,
+      body: servicesIndexBody,
+      ld: [
+        { '@context': 'https://schema.org', '@type': 'CollectionPage', name: pageT(lang, 'servicesTitle'), url: absoluteUrl(servicesPath(lang)), inLanguage: meta.htmlLang },
+        breadcrumbLd(servicesCrumbs),
+      ],
     });
 
     // صفحه‌ی هر خدمت
     for (const sv of content.services) {
       const p = servicePath(lang, sv.slug);
       const crumbs: [string, string][] = [homeCrumb, [pageT(lang, 'services'), servicesPath(lang)], [sv.title, p]];
+      const svcDesc = sv.metaDescription ?? sv.shortDescription;
+      const svcTitle = sv.seoTitle ?? `${sv.title} | ${c0.shortName} ${pageT(lang, 'svcCity')}`;
+      const listSection = (headingKey: string, items?: string[], ordered = false) => {
+        if (!items?.length) return '';
+        const tag = ordered ? 'ol' : 'ul';
+        return `<section><h2>${esc(pageT(lang, headingKey))}</h2><${tag}>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</${tag}></section>`;
+      };
+      const subAppsHtml = sv.subApplications?.length
+        ? `<section><h2>${esc(pageT(lang, 'svcApplications'))}</h2>${sv.subApplications
+            .map(
+              (app) =>
+                `<article><h3>${esc(app.title)}</h3><p>${esc(app.summary)}</p><ul>${app.points.map((pt) => `<li>${esc(pt)}</li>`).join('')}</ul></article>`,
+            )
+            .join('')}</section>`
+        : '';
+      const faqsHtml = sv.faqs?.length
+        ? `<section><h2>${esc(pageT(lang, 'svcFaqs'))}</h2>${sv.faqs
+            .map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`)
+            .join('')}</section>`
+        : '';
+      const relArticles = (sv.relatedArticleSlugs ?? [])
+        .map((slug) => content.articles.find((a) => a.slug === slug))
+        .filter((a): a is NonNullable<typeof a> => Boolean(a));
+      const relArticlesHtml = relArticles.length
+        ? `<section><h2>${esc(pageT(lang, 'svcRelatedArticles'))}</h2><ul>${relArticles
+            .map((a) => `<li><a href="${articlePath(lang, a.slug)}">${esc(a.title)}</a></li>`)
+            .join('')}</ul></section>`
+        : '';
+      const relServices = (sv.relatedServiceSlugs ?? [])
+        .map((slug) => content.services.find((item) => item.slug === slug))
+        .filter((item): item is NonNullable<typeof item> => Boolean(item));
+      const relServicesHtml = relServices.length
+        ? `<section><h2>${esc(pageT(lang, 'svcRelatedServices'))}</h2><ul>${relServices
+            .map((rel) => `<li><a href="${servicePath(lang, rel.slug)}">${esc(rel.title)}</a></li>`)
+            .join('')}</ul></section>`
+        : '';
+
       subPages.push({
         key: `service:${sv.slug}`,
         path: p,
-        title: `${sv.title} | ${c0.shortName} ${pageT(lang, 'svcCity')}`,
-        desc: sv.shortDescription,
+        title: svcTitle,
+        desc: svcDesc,
         image: absoluteUrl(`/${sv.image.replace(/^\//, '')}`),
         crumbs,
-        body: `${crumbHtml(crumbs)}<h1>${esc(sv.title)}</h1><p>${esc(sv.fullDescription)}</p>
+        body: `${crumbHtml(crumbs)}<h1>${esc(sv.title)}</h1><p>${esc(sv.shortDescription)}</p>
 <img src="${absoluteUrl(`/${sv.image.replace(/^\//, '')}`)}" alt="${esc(brandAlt(sv.imageAlt || sv.title))}" width="1200" height="675" />
-${sv.benefits?.length ? `<h2>${esc(pageT(lang, 'benefits'))}</h2><ul>${sv.benefits.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+<section><h2>${esc(pageT(lang, 'svcOverview'))}</h2><p>${esc(sv.fullDescription)}</p>${sv.intro ? `<p>${esc(sv.intro)}</p>` : ''}</section>
+${subAppsHtml}
+${listSection('benefits', sv.benefits)}
+${listSection('svcAdvantages', sv.advantages)}
+${listSection('svcCandidates', sv.candidates)}
+${listSection('svcNeedsEval', sv.needsMedicalEval)}
+${listSection('svcSteps', sv.steps, true)}
+${listSection('svcPreCare', sv.preCare)}
+${listSection('svcPostCare', sv.postCare)}
+${listSection('svcLimitations', sv.limitations)}
+${listSection('svcSideEffects', sv.sideEffects)}
+${sv.costFactors ? `<section><h2>${esc(pageT(lang, 'svcCostFactors'))}</h2><p>${esc(sv.costFactors)}</p></section>` : ''}
+${faqsHtml}
+<p>${esc(pageT(lang, 'svcMedicalNote'))}</p>
+${relArticlesHtml}
+${relServicesHtml}
 <ul><li>${esc(pageT(lang, 'duration'))}: ${esc(sv.duration)}</li><li>${esc(pageT(lang, 'sessions'))}: ${esc(sv.sessions)}</li><li>${esc(pageT(lang, 'recovery'))}: ${esc(sv.recoveryTime)}</li><li>${esc(pageT(lang, 'doctor'))}: <a href="${aboutPath(lang)}">${esc(sv.doctorName)}</a></li></ul>
 <p><a href="${servicesPath(lang)}">${esc(pageT(lang, 'allServices'))}</a></p>`,
         ld: [
@@ -364,13 +458,26 @@ ${sv.benefits?.length ? `<h2>${esc(pageT(lang, 'benefits'))}</h2><ul>${sv.benefi
             '@context': 'https://schema.org',
             '@type': 'MedicalProcedure',
             name: sv.title,
-            description: sv.shortDescription,
+            description: svcDesc,
             url: absoluteUrl(p),
             image: absoluteUrl(`/${sv.image.replace(/^\//, '')}`),
             inLanguage: meta.htmlLang,
             procedureType: sv.categoryLabel,
             provider: { '@id': `${absoluteUrl(home)}#clinic` },
           },
+          ...(sv.faqs?.length
+            ? [
+                {
+                  '@context': 'https://schema.org',
+                  '@type': 'FAQPage',
+                  mainEntity: sv.faqs.map((f) => ({
+                    '@type': 'Question',
+                    name: f.question,
+                    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+                  })),
+                },
+              ]
+            : []),
           {
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
@@ -382,28 +489,37 @@ ${sv.benefits?.length ? `<h2>${esc(pageT(lang, 'benefits'))}</h2><ul>${sv.benefi
 
     // سوالات متداول (پاسخ‌های بلند برای عبارت‌های پرسشی)
     const faqItems = content.faqs;
+    const faqCrumbs: [string, string][] = [homeCrumb, [pageT(lang, 'faq'), faqPath(lang)]];
     subPages.push({
       key: 'faq',
       path: faqPath(lang),
       title: `${pageT(lang, 'faqTitle')} | ${c0.shortName}`,
       desc: pageT(lang, 'faqDesc'),
       image: absoluteUrl('/logo.png'),
-      crumbs: [homeCrumb, [pageT(lang, 'faq'), faqPath(lang)]],
-      body: `${crumbHtml([homeCrumb, [pageT(lang, 'faq'), faqPath(lang)]])}<h1>${esc(pageT(lang, 'faqTitle'))}</h1><p>${esc(pageT(lang, 'faqDesc'))}</p>${faqItems
+      crumbs: faqCrumbs,
+      body: `${crumbHtml(faqCrumbs)}<h1>${esc(pageT(lang, 'faqTitle'))}</h1><p>${esc(pageT(lang, 'faqDesc'))}</p>${faqItems
         .map((f) => `<h2>${esc(f.question)}</h2><p>${esc(f.answer)}</p>`)
         .join('')}`,
-      ld: [],
+      ld: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faqItems.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+        },
+        breadcrumbLd(faqCrumbs),
+      ],
     });
 
     // درباره ما (پزشکان)
+    const aboutCrumbs: [string, string][] = [homeCrumb, [pageT(lang, 'about'), aboutPath(lang)]];
     subPages.push({
       key: 'about',
       path: aboutPath(lang),
       title: `${pageT(lang, 'aboutTitle')} | ${c0.shortName}`,
       desc: pageT(lang, 'aboutDesc'),
       image: absoluteUrl('/logo.png'),
-      crumbs: [homeCrumb, [pageT(lang, 'about'), aboutPath(lang)]],
-      body: `${crumbHtml([homeCrumb, [pageT(lang, 'about'), aboutPath(lang)]])}<h1>${esc(pageT(lang, 'aboutTitle'))}</h1><p>${esc(pageT(lang, 'aboutDesc'))}</p>${content.doctors
+      crumbs: aboutCrumbs,
+      body: `${crumbHtml(aboutCrumbs)}<h1>${esc(pageT(lang, 'aboutTitle'))}</h1><p>${esc(pageT(lang, 'aboutDesc'))}</p>${content.doctors
         .map((d) => `<article><h2>${esc(d.name)}</h2><p>${esc(d.title)}</p><p>${esc(d.bio)}</p><p>${esc(d.medicalCode.includes(':') ? d.medicalCode : `${pageT(lang, 'medicalCode')}: ${d.medicalCode}`)}</p><h3>${esc(pageT(lang, 'specialties'))}</h3><ul>${d.specialties.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></article>`)
         .join('')}`,
       ld: [
@@ -416,20 +532,25 @@ ${sv.benefits?.length ? `<h2>${esc(pageT(lang, 'benefits'))}</h2><ul>${sv.benefi
           about: { '@id': `${absoluteUrl(home)}#clinic` },
         },
         ...content.doctors.map((d) => ({ '@context': 'https://schema.org', '@type': 'Physician', name: d.name, jobTitle: d.title, medicalSpecialty: d.specialties, identifier: { '@type': 'PropertyValue', propertyID: 'medical license', value: d.medicalCode.replace(/\D/g, '') }, worksFor: { '@id': `${absoluteUrl(home)}#clinic` } })),
+        breadcrumbLd(aboutCrumbs),
       ],
     });
 
     // تماس و نشانی
+    const contactCrumbs: [string, string][] = [homeCrumb, [pageT(lang, 'contact'), contactPath(lang)]];
     subPages.push({
       key: 'contact',
       path: contactPath(lang),
       title: `${pageT(lang, 'contactTitle')} | ${c0.shortName}`,
       desc: pageT(lang, 'contactDesc'),
       image: absoluteUrl('/logo.png'),
-      crumbs: [homeCrumb, [pageT(lang, 'contact'), contactPath(lang)]],
-      body: `${crumbHtml([homeCrumb, [pageT(lang, 'contact'), contactPath(lang)]])}<h1>${esc(pageT(lang, 'contactTitle'))}</h1><p>${esc(pageT(lang, 'contactDesc'))}</p>
+      crumbs: contactCrumbs,
+      body: `${crumbHtml(contactCrumbs)}<h1>${esc(pageT(lang, 'contactTitle'))}</h1><p>${esc(pageT(lang, 'contactDesc'))}</p>
 <address>${esc(pageT(lang, 'address'))}: ${esc(c0.address)}<br/>${esc(pageT(lang, 'phone'))}: <a href="tel:${c0.phone1}">${esc(c0.phone1Display)}</a> · <a href="tel:${c0.mobile1}">${esc(c0.mobile1Display)}</a><br/>${esc(pageT(lang, 'hours'))}: ${esc(c0.workingHours)}<br/><a href="${mapHref}" rel="noopener">${esc(pageT(lang, 'map'))}</a></address>`,
-      ld: [{ '@context': 'https://schema.org', '@type': 'ContactPage', name: pageT(lang, 'contactTitle'), url: absoluteUrl(contactPath(lang)), inLanguage: meta.htmlLang, about: { '@id': `${absoluteUrl(home)}#clinic` } }],
+      ld: [
+        { '@context': 'https://schema.org', '@type': 'ContactPage', name: pageT(lang, 'contactTitle'), url: absoluteUrl(contactPath(lang)), inLanguage: meta.htmlLang, about: { '@id': `${absoluteUrl(home)}#clinic` } },
+        breadcrumbLd(contactCrumbs),
+      ],
     });
 
     for (const sp of subPages) {
@@ -446,7 +567,7 @@ ${sv.benefits?.length ? `<h2>${esc(pageT(lang, 'benefits'))}</h2><ul>${sv.benefi
         bodyHtml: `<main class="flex-1"><section class="max-w-4xl mx-auto px-5 py-10 font-sans text-sm leading-loose text-slate-700">${sp.body}</section></main>`,
       } as PageMeta);
       written.push(writeFileSafe(sp.path, html));
-      sitemapEntries.push({ loc: absoluteUrl(sp.path), alts: subAlts(sp.key), lastmod: '2026-11-08' });
+      sitemapEntries.push({ loc: absoluteUrl(sp.path), alts: subAlts(sp.key), lastmod: '2026-12-02' });
     }
 
     // آرشیو مستقل مقالات با صفحه‌بندی واقعی و URL قابل خزش
@@ -497,25 +618,28 @@ ${sv.benefits?.length ? `<h2>${esc(pageT(lang, 'benefits'))}</h2><ul>${sv.benefi
           <p class="mb-6 text-sm text-slate-500">${archiveArticles.length} ${esc(lang === 'fa' ? 'مقاله' : lang === 'ar' ? 'مقالة' : 'articles')} · ${esc(lang === 'fa' ? 'صفحه' : lang === 'ar' ? 'صفحة' : 'Page')} ${archivePage} / ${archivePageCount}</p>
           <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">${cards}</div>${pagination}
         </section></main>`;
-      const archiveJsonLd = [{
-        '@context': 'https://schema.org',
-        '@type': 'CollectionPage',
-        name: archiveTitle,
-        description: archiveDesc,
-        url: absoluteUrl(archivePath),
-        inLanguage: meta.htmlLang,
-        mainEntity: {
-          '@type': 'ItemList',
-          itemListOrder: 'https://schema.org/ItemListOrderDescending',
-          numberOfItems: pageArticles.length,
-          itemListElement: pageArticles.map((a, i) => ({
-            '@type': 'ListItem',
-            position: start + i + 1,
-            url: absoluteUrl(articlePath(lang, a.slug)),
-            name: a.title,
-          })),
+      const archiveJsonLd = [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: archiveTitle,
+          description: archiveDesc,
+          url: absoluteUrl(archivePath),
+          inLanguage: meta.htmlLang,
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListOrder: 'https://schema.org/ItemListOrderDescending',
+            numberOfItems: pageArticles.length,
+            itemListElement: pageArticles.map((a, i) => ({
+              '@type': 'ListItem',
+              position: start + i + 1,
+              url: absoluteUrl(articlePath(lang, a.slug)),
+              name: a.title,
+            })),
+          },
         },
-      }];
+        breadcrumbLd([homeCrumb, [t(lang, 'nav.articles'), archivePath]]),
+      ];
       const archiveDocument = renderPage(template, {
         lang,
         urlPath: archivePath,
@@ -529,7 +653,7 @@ ${sv.benefits?.length ? `<h2>${esc(pageT(lang, 'benefits'))}</h2><ul>${sv.benefi
         bodyHtml: archiveHtml,
       });
       written.push(writeFileSafe(archivePath, archiveDocument));
-      sitemapEntries.push({ loc: absoluteUrl(archivePath), alts: archiveAlts, lastmod: '2026-11-26' });
+      sitemapEntries.push({ loc: absoluteUrl(archivePath), alts: archiveAlts, lastmod: '2026-12-02' });
     }
 
     // صفحه هر مقاله
@@ -552,6 +676,13 @@ ${sv.benefits?.length ? `<h2>${esc(pageT(lang, 'benefits'))}</h2><ul>${sv.benefi
         ? `<section class="mt-12"><h2 class="font-header text-lg font-black text-[#0F172A] mb-4">${esc(t(lang, 'article.related'))}</h2><ul>${relatedArticles.map((item) => `<li><a href="${articlePath(lang, item.slug)}">${esc(item.title)}</a></li>`).join('')}</ul></section>`
         : '';
 
+      const relatedService = a.relatedServiceSlug
+        ? content.services.find((s) => s.slug === a.relatedServiceSlug)
+        : undefined;
+      const relatedServiceHtml = relatedService
+        ? `<aside class="mt-8 p-5 rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF]"><div class="text-xs font-bold text-[#0369A1]">${esc(pageT(lang, 'relatedService'))}</div><h2 class="font-header text-base font-black text-[#0F172A] mt-1"><a href="${servicePath(lang, relatedService.slug)}">${esc(relatedService.title)}</a></h2><p class="text-xs text-slate-600 mt-1">${esc(relatedService.shortDescription)}</p></aside>`
+        : '';
+
       const bodyHtml = `<main class="flex-1 bg-white"><article class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
 <nav aria-label="breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-slate-500 font-sans mb-6"><a href="${home}">${esc(t(lang, 'article.home'))}</a><span>/</span><a href="${articlesIndexPath(lang)}">${esc(t(lang, 'article.allArticles'))}</a><span>/</span><span class="text-slate-700">${esc(a.title)}</span></nav>
 <span class="inline-block bg-[#F0F9FF] text-[#0284C7] text-xs font-bold px-3 py-1 rounded-md border border-[#BAE6FD]">${esc(a.category)}</span>
@@ -562,6 +693,7 @@ ${sv.benefits?.length ? `<h2>${esc(pageT(lang, 'benefits'))}</h2><ul>${sv.benefi
 <div class="font-sans text-sm text-slate-700 leading-loose space-y-4">
 ${blocksToHtml(blocks, a.slug)}
 </div>
+${relatedServiceHtml}
 ${relatedHtml}
 </article></main>`;
 
@@ -630,9 +762,24 @@ ${relatedHtml}
   for (const r of REDIRECTS) {
     const from = articlePath(r.lang, r.from);
     const target = r.to ? articlePath(r.lang, r.to) : articlesIndexPath(r.lang);
-    const html = `<!doctype html><html lang="${LANG_META[r.lang].htmlLang}"><head><meta charset="utf-8" /><title>انتقال به مقاله جدید</title><link rel="canonical" href="${absoluteUrl(target)}" /><meta http-equiv="refresh" content="0; url=${target}" /></head><body><a href="${target}">${esc(target)}</a><script>location.replace(${JSON.stringify(target)});</script></body></html>`;
+    const redirectTitle = r.lang === 'fa' ? 'انتقال به صفحه جدید' : r.lang === 'ar' ? 'إعادة توجيه' : 'Redirecting';
+    const html = `<!doctype html><html lang="${LANG_META[r.lang].htmlLang}"><head><meta charset="utf-8" /><title>${redirectTitle}</title><link rel="canonical" href="${absoluteUrl(target)}" /><meta http-equiv="refresh" content="0; url=${target}" /></head><body><a href="${target}">${esc(target)}</a><script>location.replace(${JSON.stringify(target)});</script></body></html>`;
     written.push(writeFileSafe(from, html));
   }
+
+  const notFoundHtml = stripHead(template)
+    .replace(
+      '</head>',
+      `    <title>صفحه مورد نظر یافت نشد | ${esc(CONTENT.fa.clinic.shortName)}</title>
+    <meta name="robots" content="noindex, follow" />
+  </head>`,
+    )
+    .replace(/<html[^>]*>/i, `<html lang="fa" dir="rtl">`)
+    .replace(
+      ROOT_PLACEHOLDER,
+      `<div id="root"><main class="flex-1 bg-[#FAF9F6]"><section class="max-w-3xl mx-auto px-5 py-16 font-sans text-center space-y-5"><h1 class="font-header text-2xl sm:text-3xl font-black text-[#0F172A]">صفحه مورد نظر یافت نشد</h1><p class="text-sm sm:text-base text-slate-600 leading-loose">ممکن است نشانی صفحه تغییر کرده باشد یا دیگر در دسترس نباشد. می‌توانید از مسیرهای زیر وارد بخش‌های اصلی کلینیک شوید.</p><div class="flex flex-wrap justify-center gap-3 pt-2"><a href="/" class="rounded-xl bg-[#0C4A6E] px-5 py-2.5 text-sm font-bold text-white">صفحه اصلی</a><a href="/services/" class="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-[#0F172A]">همه خدمات</a><a href="/articles/" class="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-[#0F172A]">مقالات آموزشی</a></div></section></main></div>`,
+    );
+  fs.writeFileSync(path.join(DIST, '404.html'), notFoundHtml, 'utf8');
 
   // sitemap.xml با hreflang برای هر آدرس
   const xmlEsc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

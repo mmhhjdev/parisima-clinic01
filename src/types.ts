@@ -10,6 +10,20 @@ export interface Doctor {
   featuredServices: string[];
 }
 
+export type ServicePillar = 'dermatology' | 'hair' | 'aesthetics';
+
+export interface ServiceSubApplication {
+  id: string;
+  title: string;
+  summary: string;
+  points: string[];
+}
+
+export interface ServiceFaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface Service {
   id: string;
   title: string;
@@ -17,12 +31,29 @@ export interface Service {
   doctorId: string;
   doctorName: string;
   category: 'hair' | 'rejuvenation' | 'injection' | 'skin_disease' | 'laser';
+  pillar?: ServicePillar;
   categoryLabel: string;
   image: string;
   imageAlt: string;
   shortDescription: string;
   fullDescription: string;
+  seoTitle?: string;
+  metaDescription?: string;
+  intro?: string;
   benefits: string[];
+  candidates?: string[];
+  needsMedicalEval?: string[];
+  steps?: string[];
+  advantages?: string[];
+  limitations?: string[];
+  sideEffects?: string[];
+  preCare?: string[];
+  postCare?: string[];
+  costFactors?: string;
+  subApplications?: ServiceSubApplication[];
+  faqs?: ServiceFaqItem[];
+  relatedArticleSlugs?: string[];
+  relatedServiceSlugs?: string[];
   duration: string;
   sessions: string;
   recoveryTime: string;

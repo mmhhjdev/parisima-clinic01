@@ -1,0 +1,85 @@
+# Parisima Clinic — Apache / LiteSpeed cPanel Configuration
+# Canonical domain: https://parisima-clinic.ir
+
+AddDefaultCharset UTF-8
+DirectoryIndex index.html
+DirectorySlash On
+Options -Indexes
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1. Force HTTPS (safe behind proxies / Cloudflare / AutoSSL)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
+  RewriteRule ^ https://parisima-clinic.ir%{REQUEST_URI} [R=301,L]
+
+  # 2. Canonicalize www -> non-www
+  RewriteCond %{HTTP_HOST} ^www\.parisima-clinic\.ir$ [NC]
+  RewriteRule ^ https://parisima-clinic.ir%{REQUEST_URI} [R=301,L]
+
+  # 3. Legacy service paths -> canonical destinations (301)
+  RewriteRule ^services/faq/?$ /faq/ [R=301,L]
+  RewriteRule ^(ar|en)/services/faq/?$ /$1/faq/ [R=301,L]
+  RewriteRule ^services/hifu/?$ /services/facial-rejuvenation/ [R=301,L]
+  RewriteRule ^(ar|en)/services/hifu/?$ /$1/services/facial-rejuvenation/ [R=301,L]
+
+  # 4. Merged & archived article redirects (Persian - 301)
+  RewriteRule ^articles/adult-acne-causes-and-treatment/?$ /articles/adult-acne-causes-treatment/ [R=301,L]
+  RewriteRule ^articles/causes-of-adult-acne/?$ /articles/adult-acne-causes-treatment/ [R=301,L]
+  RewriteRule ^articles/post-hair-transplant-care-guide/?$ /articles/hair-transplant-aftercare-guide/ [R=301,L]
+  RewriteRule ^articles/what-is-hifu-and-benefits-for-face/?$ /articles/hifu-facial-lifting-guide/ [R=301,L]
+  RewriteRule ^articles/how-is-melasma-and-facial-spots-treated/?$ /articles/melasma-facial-dark-spots/ [R=301,L]
+  RewriteRule ^articles/eczema-treatment-in-adults/?$ /articles/eczema-dry-sensitive-skin/ [R=301,L]
+  RewriteRule ^articles/what-is-skin-laser-therapy-guide/?$ /articles/what-is-skin-laser-therapy/ [R=301,L]
+  RewriteRule ^articles/difference-between-botox-and-filler/?$ /articles/botox-vs-filler-comparison/ [R=301,L]
+  RewriteRule ^articles/mesotherapy-benefits-for-hair-loss/?$ /articles/what-is-hair-mesotherapy/ [R=301,L]
+  RewriteRule ^articles/fractional-laser-skin-guide/?$ /articles/what-is-skin-laser-therapy/ [R=301,L]
+  RewriteRule ^articles/russian-lip-filler-guide/?$ /articles/how-long-does-lip-filler-last/ [R=301,L]
+  RewriteRule ^articles/glp1-anesthesia-risk/?$ /articles/ [R=301,L]
+
+  # 5. Archived / unmapped article slugs (Arabic & English - 301)
+  RewriteRule ^(ar|en)/articles/(adult-acne-causes-and-treatment|difference-between-botox-and-filler|mesotherapy-benefits-for-hair-loss|fractional-laser-skin-guide|russian-lip-filler-guide|glp1-anesthesia-risk)/?$ /$1/articles/ [R=301,L]
+</IfModule>
+
+# Gzip / Brotli compression hints
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/plain text/html text/xml text/css application/xml application/xhtml+xml application/rss+xml application/javascript application/x-javascript application/json image/svg+xml
+</IfModule>
+
+# Browser caching
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/xml "access plus 0 seconds"
+  ExpiresByType text/xml "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType image/jpeg "access plus 6 months"
+  ExpiresByType image/png "access plus 6 months"
+  ExpiresByType image/svg+xml "access plus 6 months"
+  ExpiresByType image/x-icon "access plus 6 months"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+
+  <FilesMatch "\.(js|css|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  <FilesMatch "\.(webp|jpg|jpeg|png|gif|svg|ico)$">
+    Header set Cache-Control "public, max-age=15552000"
+  </FilesMatch>
+</IfModule>

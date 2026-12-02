@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { trackEvent } from '../lib/analytics';
+import { trackBookingOpen, trackEvent, trackPhoneClick } from '../lib/analytics';
 import { Phone, Calendar, Menu, X, Flame, MapPin, BookOpen } from 'lucide-react';
 import Logo from './Logo';
 import { useI18n } from '../i18n/LanguageProvider';
-import { LANGS, LANG_META, homePath, articlesIndexPath } from '../i18n/config';
+import { LANGS, LANG_META, homePath, articlesIndexPath, servicesPath, aboutPath, contactPath, faqPath } from '../i18n/config';
+import { pageT } from '../i18n/pages';
 
 interface NavbarProps {
   onOpenBooking: () => void;
@@ -94,29 +95,32 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenAdmin }) =>
             <Logo size="md" textColor="dark" />
           </a>
 
-          <div className="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-bold text-slate-800 font-header">
+          <div className="hidden lg:flex items-center gap-6 xl:gap-7 text-sm font-bold text-slate-800 font-header">
             <a href={`${homeHref}#promotions`} className="hover:text-[#0369A1] transition-colors py-1 flex items-center gap-1.5 text-sky-700">
               <Flame className="w-4 h-4 text-sky-600 animate-pulse" />
               <span>{t('nav.promotions')}</span>
             </a>
-            <a href={`${homeHref}#services`} className={navLinkClass}>{t('nav.services')}</a>
+            <a href={servicesPath(lang)} className={navLinkClass}>{t('nav.services')}</a>
             <a href={articlesIndexPath(lang)} className="hover:text-[#0369A1] transition-colors py-1 flex items-center gap-1.5">
               <BookOpen className="w-4 h-4 text-[#0369A1]" />
               <span>{t('nav.articles')}</span>
             </a>
-            <a href={`${homeHref}#contact`} className={navLinkClass}>{t('nav.contact')}</a>
+            <a href={aboutPath(lang)} className={navLinkClass}>{pageT(lang, 'about')}</a>
+            <a href={faqPath(lang)} className={navLinkClass}>{pageT(lang, 'faq')}</a>
+            <a href={contactPath(lang)} className={navLinkClass}>{t('nav.contact')}</a>
           </div>
 
           <div className="hidden sm:flex items-center gap-3 font-header shrink-0">
             <a
               href={`tel:${clinic.phone1}`}
+              onClick={() => trackPhoneClick('navbar_cta', clinic.phone1)}
               className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold text-[#0C4A6E] bg-[#F0F9FF] border border-[#BAE6FD] hover:bg-[#E0F2FE] transition-colors"
             >
               <Phone className="w-4 h-4 text-[#0369A1]" />
               <span className="font-mono" dir="ltr">{clinic.phone1Display}</span>
             </a>
             <button
-              onClick={onOpenBooking}
+              onClick={() => { trackBookingOpen('navbar'); onOpenBooking(); }}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#0C4A6E] hover:bg-[#0F172A] active:scale-95 transition-all shadow-sm shadow-blue-900/20 cursor-pointer"
             >
               <Calendar className="w-4 h-4 text-[#38BDF8]" />
@@ -125,7 +129,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenAdmin }) =>
           </div>
 
           <div className="flex sm:hidden items-center gap-2 font-header">
-            <button onClick={onOpenBooking} className="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-[#0C4A6E]">
+            <button onClick={() => { trackBookingOpen('navbar_mobile_bar'); onOpenBooking(); }} className="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-[#0C4A6E]">
               {t('nav.bookShort')}
             </button>
             <button
@@ -144,16 +148,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenAdmin }) =>
               <Flame className="w-4 h-4 text-sky-600" />
               <span>{t('nav.promotions')}</span>
             </a>
-            <a href={`${homeHref}#services`} onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-bold text-slate-800 border-b border-slate-100">{t('nav.services')}</a>
+            <a href={servicesPath(lang)} onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-bold text-slate-800 border-b border-slate-100">{t('nav.services')}</a>
             <a href={articlesIndexPath(lang)} onClick={() => setMobileMenuOpen(false)} className="py-2 text-sm font-bold text-slate-800 border-b border-slate-100 flex items-center gap-2">
               <BookOpen className="w-4 h-4 text-[#0369A1]" />
               <span>{t('nav.articles')}</span>
             </a>
-            <a href={`${homeHref}#contact`} onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-bold text-slate-800 border-b border-slate-100">{t('nav.contact')}</a>
+            <a href={aboutPath(lang)} onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-bold text-slate-800 border-b border-slate-100">{pageT(lang, 'about')}</a>
+            <a href={faqPath(lang)} onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-bold text-slate-800 border-b border-slate-100">{pageT(lang, 'faq')}</a>
+            <a href={contactPath(lang)} onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-bold text-slate-800 border-b border-slate-100">{t('nav.contact')}</a>
             <div className="py-2 border-b border-slate-100">{langSwitch}</div>
             <div className="pt-2">
               <button
-                onClick={() => { setMobileMenuOpen(false); onOpenBooking(); }}
+                onClick={() => { setMobileMenuOpen(false); trackBookingOpen('navbar_mobile_menu'); onOpenBooking(); }}
                 className="w-full py-3 rounded-xl text-xs font-bold text-white bg-[#0C4A6E] flex items-center justify-center gap-2"
               >
                 <Calendar className="w-4 h-4 text-[#38BDF8]" />

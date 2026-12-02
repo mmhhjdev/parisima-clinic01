@@ -169,12 +169,12 @@ export const ARTICLE_INLINE_IMAGES: Record<string, ArticleInlineImageSet> = {
     ],
     headingKeywords: ["علت", "مکانیسم", "ساختار", "روش", "مراقبت", "تشخیص", "عوامل", "درمان"],
   },
-  "russian-lip-filler-guide": {
+  "prp-vs-prf-difference": {
     images: [
-      { src: "/images/articles/parisima-seo/russian-lip-filler-guide-practical.webp", alt: "تصویر آموزشی ساختار و بافت لب و پوست اطراف آن؛ نمای تکمیلی برای بخش نکات کاربردی مقاله" },
-      { src: "/images/articles/parisima-seo/russian-lip-filler-guide-science.webp", alt: "تصویر آموزشی ساختار و بافت لب و پوست اطراف آن؛ نمای علمی تکمیلی برای توضیح موضوع مقاله" },
+      { src: "/images/services/prp.jpg", alt: "کیت و لوله‌های استریل پلاسمای غنی از پلاکت (PRP) در کلینیک پری سیما" },
+      { src: "/images/services/prf.jpg", alt: "آماده‌سازی فیبرین غنی از پلاکت (PRF) برای کاربرد پوست و مو در کلینیک پری سیما" },
     ],
-    headingKeywords: ["ساختار", "مکانیسم", "روش", "مراقبت", "عوامل", "کاربرد", "محدودیت"],
+    headingKeywords: ["PRP", "PRF", "مو", "پوست", "مقایسه", "معیار"],
   },
   "what-is-hair-mesotherapy": {
     images: [

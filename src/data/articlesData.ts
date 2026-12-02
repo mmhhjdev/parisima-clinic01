@@ -1,6 +1,7 @@
 import type { Article } from '../types';
 import { SEO_ARTICLES } from './seoArticles';
 import { ADDITIONAL_SEO_ARTICLES } from './seoArticlesAdditional';
+import { PRP_PRF_ARTICLE } from './prpPrfArticle';
 export type { Article };
 
 const BASE_ARTICLES: Article[] = [
@@ -26,64 +27,26 @@ const BASE_ARTICLES: Article[] = [
     imageAlt: "نمای آموزشی مراقبت و روند ترمیم پوست سر پس از کاشت مو؛ تصویر شاخص مقاله",
   },
   {
-    id: '2',
-    title: 'تفاوت‌های اصلی تزریق بوتاکس و فیلر (ژل) در جوانسازی صورت',
-    slug: 'difference-between-botox-and-filler',
-    excerpt: 'بوتاکس و فیلر هر دو از محبوب‌ترین روش‌های جوانسازی غیرجراحی هستند، اما کاربردها و مکانیسم اثر کاملاً متفاوتی دارند.',
-    content: `
-      وقتی صحبت از جوان‌سازی پوست به میان می‌آید، خیلی از مراجعین عزیز می‌پرسند بالاخره بوتاکس برای ما بهتر است یا فیلر؟ واقعیت این است که این دو روش کاربردهای کاملاً متفاوتی دارند و اصلاً جایگزین هم نیستند، بلکه مکمل یکدیگر محسوب می‌شوند.
-بوتاکس دقیقاً چکار می‌کند؟
-      بوتاکس در واقع نوعی آرام‌بخش عضلانی است. وقتی خطوط اخم یا چین‌وچروک‌های دور چشم موقع خندیدن ایجاد می‌شوند، یعنی عضلات آن ناحیه بیش از حد منقبض می‌شوند. بوتاکس با متوقف کردن موقت این انقباضات، سطح پوست را صاف می‌کند و مانع عمیق‌تر شدن چروک‌ها می‌شود.
-      
-      فیلر یا ژل چه فرقی دارد؟
-      اما فیلرها داستان متفاوتی دارند. با بالا رفتن سن، چربی زیرپوستی و حجم نواحی مختلف صورت (مثل گونه‌ها یا زیر چشم) تحلیل می‌رود. فیلرها که بیشتر بر پایه هیالورونیک‌اسید هستند، مثل یک حجم‌دهنده طبیعی عمل می‌کنند تا افتادگی‌ها را پر کنند، لب‌ها را فرم دهند یا زاویه فک را مشخص‌تر کنند.
-      
-      در جلسه مشاوره حضوری در کلینیک پری‌سیما، پزشک با بررسی آناتومی صورت شما مشخص می‌کند که کدام ناحیه به بوتاکس نیاز دارد و کجا نیازمند فیلر است تا چهره‌ای کاملاً طبیعی و شاداب داشته باشید.
-    `,
-    category: 'پوست و زیبایی',
-    author: 'دکتر سید علی هجرتی',
-    date: '۲۸ مرداد ۱۴۰۵',
-    readTime: '۵ دقیقه',
-    image: '/images/articles/parisima-seo/difference-between-botox-and-filler-hero.webp',
-    imageAlt: "تصویر آموزشی مقایسه ساختار عضلات و حجم بافت صورت؛ تصویر شاخص مقاله",
-  },
-  {
     id: '3',
-    title: 'راهکارهای علمی و قطعی درمان منافذ باز پوست صورت',
+    title: 'راهکارهای علمی درمان منافذ باز پوست صورت',
     slug: 'open-pores-treatment-methods',
-    excerpt: 'منافذ باز پوست از مشکلات شایعی است که با روش‌های مدرن پزشکی مانند لیزر، میکرونیدلینگ و مزوتراپی قابل بهبود چشمگیر است.',
+    excerpt: 'منافذ باز پوست از مشکلات شایعی است که با ارزیابی نوع پوست و روش‌های مدرن پزشکی مانند لیزر درمانی، میکرونیدلینگ و مراقبت روزانه قابل بهبود است.',
     content: `
-      منافذ باز پوست معمولاً به دلیل ژنتیک، چربی بیش از حد پوست یا کاهش الاستیسیته با بالا رفتن سن ایجاد می‌شوند. 
+      منافذ باز پوست معمولاً به دلیل ژنتیک، ترشح بالای چربی پوست، آسیب ناشی از نور خورشید یا کاهش کلاژن و الاستیسیته با بالا رفتن سن بیشتر به چشم می‌آیند.
 ### روش‌های درمان کلینیکی:
-      * **میکرونیدلینگ و مزوتراپی:** تحریک کلاژن‌سازی پوست و بهبود بافت آن.
-      * **لیزرهای جوانسازی:** لایه‌برداری کنترل‌شده و بستن منافذ.
-      * **رادیکال فِرکشنال:** تحریک لایه‌های عمقی پوست.
+      * **میکرونیدلینگ و مراقبت‌های کلاژن‌ساز:** کمک به بهبود قوام و یکنواختی بافت پوست.
+      * **[لیزرهای درمانی و فرکشنال پوست](/services/laser-treatment/):** بازسازی لایه‌ای کنترل‌شده برای بهبود ظاهر منافذ و [اسکارهای سطحی](/services/scar-treatment/).
+      * **روتین درمانی متناسب با نوع پوست:** تنظیم چربی و محافظت روزانه در برابر اشعه فرابنفش با تجویز متخصص.
       
-      کلینیک زیبایی پریسیما (پری-سیما) زعفرانیه تهران با بهره‌گیری از تیمی از متخصصان پوست مجرب، بهترین روش درمانی را متناسب با نوع پوست شما پیشنهاد می‌دهد. برای دریافت مشاوره تخصصی در زعفرانیه تهران، می‌توانید با کلینیک ما تماس بگیرید.
+      کلینیک زیبایی و درماتولوژی پریسیما (پری-سیما) در زعفرانیه تهران با ارزیابی تخصصی دکتر محمدجواد نخعی، مناسب‌ترین برنامه مراقبتی و درمانی را متناسب با نوع پوست شما پیشنهاد می‌دهد.
     `,
     category: 'درماتولوژی',
-    author: 'دکتر سید علی هجرتی',
+    author: 'دکتر محمدجواد نخعی',
     date: '۱۵ مرداد ۱۴۰۵',
     readTime: '۳ دقیقه',
     image: '/images/articles/parisima-seo/open-pores-treatment-methods-hero.webp',
     imageAlt: "تصویر آموزشی لایه‌های پوست و فناوری‌های لیزر؛ تصویر شاخص مقاله",
-  },
-  {
-    id: '4',
-    title: 'مزایای شگفت‌انگیز مزوتراپی مو در توقف ریزش و تقویت ریشه مو',
-    slug: 'mesotherapy-benefits-for-hair-loss',
-    excerpt: 'مزوتراپی با تزریق ویتامین‌ها و مواد مغذی به پوست سر، گردش خون را تقویت کرده و ریزش مو را به طور موثری کنترل می‌کند.',
-    content: `
-      مزوتراپی مو یکی از روش‌های درمانی غیرجراحی است که در آن مواد مغذی، ویتامین‌ها، آمینواسیدها و داروهای مورد نیاز فولیکوهای مو مستقیماً به لایه مزودرم پوست سر تزریق می‌شود.
-چرا مزوتراپی موثر است؟
-      این روش باعث افزایش جریان خون موضعی، تغذیه فولیکول‌های ضعیف‌شده و خنثی کردن هورمون‌های مخرب رشد مو می‌شود. این تکنیک برای افرادی که دچار ریزش موی ارثی یا هورمونی هستند بسیار کارآمد است.
-    `,
-    category: 'تقویت مو',
-    author: 'دکتر سید علی هجرتی',
-    date: '۱۰ مرداد ۱۴۰۵',
-    readTime: '۴ دقیقه',
-    image: '/images/articles/parisima-seo/mesotherapy-benefits-for-hair-loss-hero.webp',
-    imageAlt: "تصویر آموزشی ساختار فولیکول مو و پوست سر؛ تصویر شاخص مقاله",
+    relatedServiceSlug: 'laser-treatment',
   },
   {
     id: '5',
@@ -105,43 +68,24 @@ const BASE_ARTICLES: Article[] = [
     imageAlt: "تصویر آموزشی لایه‌های پوست و فناوری اولتراسوند متمرکز؛ تصویر شاخص مقاله",
   },
   {
-    id: '7',
-    title: 'مزایا و مراقبت‌های تزریق ژل لب روسی و نچرال',
-    slug: 'russian-lip-filler-guide',
-    excerpt: 'تزریق ژل لب مدل روسی یکی از محبوب‌ترین فرم‌دهی‌هاست که به لب‌ها حالت عروسکی و طبیعی می‌دهد.',
-    content: `
-      مدل لب روسی یکی از تکنیک‌های پرطرفدار تزریق فیلر است که در آن تمرکز بر روی افزایش ارتفاع لب و برجسته کردن فرم آن بدون ایجاد حالت برآمدگی رو به جلو (اردکی) است.
-مراقبت‌های بعد از تزریق لب:
-      * پرهیز از نوشیدن مایعات داغ در ۲۴ ساعت اول
-      * عدم استفاده از لوازم آرایشی روی لب تا روز بعد
-      * خودداری از ماساژ دادن خودسرانه لب‌ها
-    `,
-    category: 'پوست و زیبایی',
-    author: 'دکتر سید علی هجرتی',
-    date: '۱۸ تیر ۱۴۰۵',
-    readTime: '۴ دقیقه',
-    image: '/images/articles/parisima-seo/russian-lip-filler-guide-hero.webp',
-    imageAlt: "تصویر آموزشی ساختار و بافت لب و پوست اطراف آن؛ تصویر شاخص مقاله",
-  },
-
-  {
     id: '8',
-    title: 'چه کسانی برای کاشت مو مناسب هستند؟ راهنمای انتخاب بیمار مناسب',
+    title: 'چه کسانی کاندید مناسب کاشت مو هستند؟ راهنمای انتخاب صحیح بیمار',
     slug: 'who-is-a-candidate-for-hair-transplant',
-    excerpt: 'نه هر فردی با ریزش مو کاندیدای کاشت است. در این مقاله شرایط مناسب بودن برای کاشت مو و مواردی که ابتدا نیاز به درمان دارویی دارند را بررسی می‌کنیم.',
+    excerpt: 'همه افراد دچار ریزش مو کاندید کاشت نیستند. با معیارهای علمی انتخاب فرد مناسب و مواردی که ابتدا نیاز به درمان دارویی دارند آشنا شوید.',
     content: `
-      پیش از هر تصمیمی برای کاشت مو، ارزیابی دقیق توسط پزشک متخصص ضروری است. ریزش مو علل متفاوتی دارد و همه انواع آن پاسخ یکسانی به کاشت نمی‌دهند.
-### چه کسانی کاندیدای مناسب کاشت مو هستند؟
-      * افرادی که ریزش ارثی الگوی مردانه یا زنانه دارند و ریزش‌شان به مرحله‌ای رسیده که درمان دارویی به تنهایی کافی نیست.
-      * کسانی که در ناحیه دهنده (پشت و کناره‌های سر) ریشه‌های سالم و تراکم کافی دارند.
-      * افرادی که انتظارات واقع‌بینانه دارند و از ماندگاری نتیجه پس از عمل آگاه هستند.
+      پیش از هر تصمیم برای [کاشت موی طبیعی (Micro-FIT)](/services/hair-transplant/)، ارزیابی دقیق توسط پزشک متخصص ضروری است؛ زیرا ریزش مو علت‌های گوناگونی دارد و همه انواع آن به کاشت مو پاسخ یکسانی نمی‌دهند.
 
-      ### چه کسانی ابتدا باید درمان دیگری را امتحان کنند؟
-      * ریزش ناشی از بیماری‌های فعال پوست سر مانند آلوپسی آره‌آتا یا عفونت‌ها که باید ابتدا درمان شوند.
-      * ریزش ناشی از کم‌خونی، کمبود ویتامین یا اختلالات تیروئید.
-      * ریزش موقت پس از زایمان یا استرس شدید.
+      ### چه کسانی کاندید مناسب کاشت مو هستند؟
+      * افرادی که دچار [ریزش موی ارثی (آندروژنتیک)](/services/hair-loss-treatment/) با الگوی مردانه یا زنانه هستند و تراکم آن‌ها از مرحله درمان دارویی صرف فراتر رفته است.
+      * مراجعه‌کنندگانی که در ناحیه اهداکننده (پشت و طرفین سر) فولیکول‌های سالم و تراکم کافی دارند.
+      * افرادی با سلامت عمومی مناسب و انتظارات واقع‌بینانه از تراکم قابل دسترس متناسب با بانک مو.
 
-      در این موارد مزوتراپی مو و درمان‌های تکمیلی می‌توانند به کنترل ریزش کمک کنند. کلینیک زیبایی پریسیما (پری-سیما) زعفرانیه تهران با معاینه تخصصی، مناسب‌ترین مسیر درمانی را برای شما مشخص می‌کند.
+      ### چه کسانی ابتدا باید درمان دارویی یا تقویتی را بررسی کنند؟
+      * ریزش‌های فعال پوست سر مانند آلوپسی آره‌آتا یا بیماری‌های التهابی و قارچی پوست سر.
+      * ریزش موی ناشی از کم‌خونی، کمبود ویتامین‌ها یا اختلالات تیروئید که باید پیش از هر اقدام جراحی کنترل شوند.
+      * ریزش موی موقت پس از زایمان، کاهش وزن شدید یا استرس حاد.
+
+      در این موارد، روش‌هایی مانند [مزوتراپی تخصصی مو](/services/mesotherapy-hair/)، [PRP مو](/services/prp/) یا درمان‌های دارویی پایه تحت نظر دکتر سید علی هجرتی می‌توانند به حفظ موهای موجود کمک کنند.
     `,
     category: 'کاشت مو',
     author: 'دکتر سید علی هجرتی',
@@ -149,68 +93,7 @@ const BASE_ARTICLES: Article[] = [
     readTime: '۵ دقیقه',
     image: '/images/articles/parisima-seo/who-is-a-candidate-for-hair-transplant-hero.webp',
     imageAlt: "تصویر آموزشی مقایسه ساختار و روش‌های کاشت مو؛ تصویر شاخص مقاله",
-  },
-  {
-    id: '9',
-    title: 'لیزر فرکشنال پوست؛ کاربردها، مزایا و دوره بهبودی',
-    slug: 'fractional-laser-skin-guide',
-    excerpt: 'لیزر فرکشنال با ایجاد میکروستون‌های کنترل‌شده، بازسازی کلاژن را تحریک می‌کند و برای بهبود اسکار، جای جوش و لک‌های سطحی کاربرد دارد.',
-    content: `
-      لیزر فرکشنال یکی از روش‌های مدرن درماتولوژی است که به جای تخریب کل سطح پوست، تعداد زیادی ستون‌های کوچک و کنترل‌شده از بافت سالم ایجاد می‌کند. بدن برای ترمیم این ستون‌ها، کلاژن جدید می‌سازد.
-### کاربردهای اصلی لیزر فرکشنال
-      * بهبود جای جوش و اسکارهای فرورفته
-      * کاهش ظاهر منافذ باز و ناهمواری سطح پوست
-      * روشن‌سازی لک‌ها و تیرگی‌های سطحی
-      * بهبود بافت و شفافیت کلی پوست
-
-      ### دوره بهبودی
-      معمولاً پوست تا ۳ تا ۵ روز قرمز و حساس است. استفاده از کرم‌های ترمیم‌کننده، پرهیز از آفتاب و رعایت دستورهای پزشک در این مدت بسیار مهم است.
-
-      تعداد جلسات و شدت لیزر بسته به نوع پوست و هدف درمان تعیین می‌شود. دکتر نخعی پیش از شروع درمان، پوست شما را معاینه و برنامه مناسب را پیشنهاد می‌دهد.
-    `,
-    category: 'درماتولوژی',
-    author: 'دکتر سید علی هجرتی',
-    date: '۱۰ آبان ۱۴۰۵',
-    readTime: '۴ دقیقه',
-    image: '/images/articles/parisima-seo/fractional-laser-skin-guide-hero.webp',
-    imageAlt: "تصویر آموزشی عملکرد لیزر و لایه‌های پوست؛ تصویر شاخص مقاله",
-  },
-  {
-    id: '11',
-    title: 'داروهای GLP-1 و خطر بیهوشی: چرا باید قبل از عمل به پزشک بگویید؟',
-    slug: 'glp1-anesthesia-risk',
-    excerpt: 'داروهای تزریقی هفتگی کاهش وزن مانند Ozempic، Wegovy و Mounjaro می‌توانند تخلیه معده را کند کنند و خطر آسپیراسیون هنگام بیهوشی را بالا ببرند. مهم‌ترین اقدام، اطلاع دادن کامل به پزشک و متخصص بیهوشی پیش از عمل است.',
-    keywords: 'GLP-1, Ozempic, Wegovy, Mounjaro, داروی لاغری, خطر بیهوشی, آسپیراسیون, تخلیه معده, ناشتایی قبل از عمل, ایمنی بیمار',
-    publishedAt: '2026-11-06',
-    content: `
-      پرونده‌ای اخیراً در پزشکی قانونی مطرح شد که در آن یک متخصص بیهوشی محکوم شد. بیماری قرار بود تحت یک عمل جراحی با بیهوشی عمومی قرار گیرد. وضعیت او قبل از عمل پایدار بود، تمام آزمایش‌هایش طبیعی بود و معاینه توسط متخصص داخلی و متخصص بیهوشی، صلاحیت پزشکی او را برای عمل تأیید کرده بود.
-
-      ### پرسشی که دیر مطرح شد
-      پیش از شروع عمل، متخصص بیهوشی از بیمار پرسید چند ساعت ناشتا بوده است. بیمار پاسخ داد که دستورالعمل‌ها را کاملاً رعایت کرده و حتی ۱۰ ساعت ناشتا مانده است. با شروع بیهوشی، بیمار دچار آسپیراسیون (ورود محتویات معده به ریه) و افت شدید اکسیژن خون شد و تلاش‌ها برای احیای او موفق نبود.
-
-      از این جا بود که شرایط پرونده متشنج شد، زیرا وضعیت بیمار پیش از عمل پایدار بود و خود عمل نیز پرخطر محسوب نمی‌شد. با بررسی مجدد وضعیت بیمار، علت حادثه مشخص شد.
-
-      ### داروی لاغری که بیمار آن را دارو نمی‌دانست
-      بیمار یکی از داروهای تزریقی هفتگی کاهش وزن از گروه آگونیست‌های GLP-1 مانند Ozempic، Wegovy یا Mounjaro را مصرف می‌کرد. او این موضوع را به پزشک نگفته بود، زیرا تصور می‌کرد این دارو صرفاً یک داروی لاغری است و داروی مربوط به یک بیماری مزمن نیست. از سوی دیگر، پزشک نیز مصرف این دارو را در شرح حال دارویی بیمار ثبت نکرده و درباره آن سؤال نکرده بود.
-
-      بیمار هنوز در مرحله افزایش تدریجی دوز (Dose escalation) بود و همچنان دچار تأخیر در تخلیه معده بود؛ عارضه‌ای که در مراحل ابتدایی مصرف این داروها قابل انتظار است. او دارو را قبل از عمل قطع نکرده بود. با شروع بیهوشی و به دلیل تخلیه نشدن کامل معده، محتویات معده به سمت بالا برگشت، وارد ریه شد و به کاهش اکسیژن خون، نارسایی حاد تنفسی و در نهایت مرگ منجر شد.
-
-      ### آنچه قبل از عمل باید انجام می‌شد
-      با توجه به شرایط این بیمار، و با در نظر گرفتن اینکه دارو برای درمان دیابت استفاده نمی‌شد و صرفاً با هدف کاهش وزن مصرف می‌شد، لازم بود دارو یک تا دو هفته قبل از عمل قطع شود. همچنین لازم بود به بیمار توصیه شود ۲۴ ساعت قبل از عمل از خوردن غذا خودداری کند، و مصرف مایعات تا زمان شروع دوره معمول ناشتایی، حداقل ۶ ساعت قبل از عمل، مجاز باشد.
-
-      مهم‌تر از همه، لازم بود سونوگرافی معده برای ارزیابی میزان محتویات معده و تخلیه آن انجام شود. در صورت وجود غذای باقی‌مانده، عمل باید به تعویق می‌افتاد، مگر اینکه عمل اورژانسی باشد؛ در آن صورت متخصص بیهوشی باید اقدامات احتیاطی ویژه چنین شرایطی را انجام دهد.
-
-      ### نکته مهم برای بیماران و پزشکان
-      این داروها امروزه به‌طور گسترده تجویز می‌شوند و گاهی بیمار خودش مصرف آن‌ها را شروع می‌کند. بنابراین متخصصان بیهوشی باید از هر بیمار، چه زن و چه مرد، درباره مصرف این داروها سؤال کنند، حتی اگر خود بیمار به آن اشاره نکرده باشد.
-
-      اگر از داروهای GLP-1 استفاده می‌کنید، پیش از هر عمل یا بیهوشی حتماً به پزشک و متخصص بیهوشی اطلاع دهید. تصمیم درباره قطع یا ادامه دارو را فقط با دستور پزشک انجام دهید و هرگز خودسرانه آن را قطع نکنید. با گسترش روزافزون مصرف این داروها، این ماجرا احتمالاً آخرین مورد نخواهد بود.
-    `,
-    category: 'بیهوشی و ایمنی بیمار',
-    author: 'دکتر سید علی هجرتی',
-    date: '۱۵ آبان ۱۴۰۵',
-    readTime: '۶ دقیقه',
-    image: '/images/articles/parisima-seo/glp1-anesthesia-risk-hero.webp',
-    imageAlt: "تصویر آموزشی محیط و ارزیابی خدمات درماتولوژی؛ تصویر شاخص مقاله",
+    relatedServiceSlug: 'hair-transplant',
   },
   {
     id: '12',
@@ -252,7 +135,7 @@ const BASE_ARTICLES: Article[] = [
       انتقال زگیل در باشگاه ممکن است، اما با رعایت بهداشت فردی، پوشیدن دمپایی و استفاده از وسایل شخصی، می‌توانید خطر آن را به میزان قابل توجهی کاهش دهید. اگر زگیل در حال گسترش است یا با مراقبت‌های خانگی بهبود نمی‌یابد، برای ارزیابی و درمان به متخصص پوست مراجعه کنید.
     `,
     category: 'درماتولوژی',
-    author: 'دکتر سید علی هجرتی',
+    author: 'دکتر محمدجواد نخعی',
     date: '۱۵ آبان ۱۴۰۵',
     readTime: '۵ دقیقه',
     image: '/images/articles/parisima-seo/gym-plantar-warts-prevention-hero.webp',
@@ -648,44 +531,80 @@ const BASE_ARTICLES: Article[] = [
 - [انجمن متخصصان پوست بریتانیا: عفونت قارچی ناخن](https://www.bad.org.uk/pils/fungal-nail-infections)
     `,
     category: 'پوست و مو',
-    author: 'دکتر سید علی هجرتی',
+    author: 'دکتر محمدجواد نخعی',
     date: '۱۶ آبان ۱۴۰۵',
     readTime: '۷ دقیقه',
     image: '/images/articles/parisima-seo/nail-fungus-causes-treatment-hero.webp',
     imageAlt: 'تصویر آموزشی محیط و ارزیابی خدمات درماتولوژی؛ تصویر شاخص مقاله',
   },
-]; 
+];
 
 const ARTICLE_RELATIONS: Record<string, string[]> = {
   'how-painful-is-hair-transplant': ['hair-transplant-aftercare-guide', 'natural-hair-transplant-vs-micro-fit', 'who-is-a-candidate-for-hair-transplant'],
   'hair-transplant-aftercare-guide': ['how-painful-is-hair-transplant', 'natural-hair-transplant-vs-micro-fit', 'who-is-a-candidate-for-hair-transplant'],
   'natural-hair-transplant-vs-micro-fit': ['hair-transplant-aftercare-guide', 'how-painful-is-hair-transplant', 'who-is-a-candidate-for-hair-transplant'],
-  'hifu-facial-lifting-guide': ['fractional-laser-skin-guide', 'open-pores-treatment-methods', 'melasma-facial-dark-spots'],
-  'acne-scar-treatment-guide': ['adult-acne-causes-treatment', 'fractional-laser-skin-guide', 'open-pores-treatment-methods'],
-  'causes-of-hair-loss-in-women': ['hair-loss-causes-treatment', 'causes-of-hair-loss-in-men', 'who-is-a-candidate-for-hair-transplant'],
+  'who-is-a-candidate-for-hair-transplant': ['hair-loss-causes-treatment', 'hair-transplant-aftercare-guide', 'prp-vs-prf-difference'],
+  'hifu-facial-lifting-guide': ['what-is-skin-laser-therapy', 'open-pores-treatment-methods', 'melasma-facial-dark-spots'],
+  'acne-scar-treatment-guide': ['adult-acne-causes-treatment', 'what-is-skin-laser-therapy', 'open-pores-treatment-methods'],
+  'causes-of-hair-loss-in-women': ['hair-loss-causes-treatment', 'causes-of-hair-loss-in-men', 'prp-vs-prf-difference'],
   'causes-of-hair-loss-in-men': ['hair-loss-causes-treatment', 'causes-of-hair-loss-in-women', 'who-is-a-candidate-for-hair-transplant'],
-  'melasma-facial-dark-spots': ['fractional-laser-skin-guide', 'eczema-dry-sensitive-skin', 'adult-acne-causes-treatment'],
+  'melasma-facial-dark-spots': ['what-is-skin-laser-therapy', 'eczema-dry-sensitive-skin', 'adult-acne-causes-treatment'],
   'eczema-dry-sensitive-skin': ['adult-acne-causes-treatment', 'melasma-facial-dark-spots', 'nail-fungus-causes-treatment'],
   'adult-acne-causes-treatment': ['acne-scar-treatment-guide', 'open-pores-treatment-methods', 'melasma-facial-dark-spots'],
-  'how-to-remove-wart-safely': ['is-mole-removal-safe', 'eczema-dry-sensitive-skin', 'nail-fungus-causes-treatment'],
-  'is-mole-removal-safe': ['how-to-remove-wart-safely', 'fractional-laser-skin-guide', 'gym-plantar-warts-prevention'],
-  'difference-between-botox-and-filler': ['botox-vs-filler-comparison', 'how-long-does-botox-last', 'how-long-does-lip-filler-last'],
-  'russian-lip-filler-guide': ['how-long-does-lip-filler-last', 'botox-vs-filler-comparison', 'difference-between-botox-and-filler'],
-  'mesotherapy-benefits-for-hair-loss': ['what-is-hair-mesotherapy', 'causes-of-hair-loss-in-women', 'causes-of-hair-loss-in-men'],
-  'hair-loss-causes-treatment': ['what-is-hair-mesotherapy', 'causes-of-hair-loss-in-women', 'causes-of-hair-loss-in-men'],
+  'how-to-remove-wart-safely': ['is-mole-removal-safe', 'gym-plantar-warts-prevention', 'eczema-dry-sensitive-skin'],
+  'gym-plantar-warts-prevention': ['how-to-remove-wart-safely', 'nail-fungus-causes-treatment', 'is-mole-removal-safe'],
+  'is-mole-removal-safe': ['how-to-remove-wart-safely', 'what-is-skin-laser-therapy', 'gym-plantar-warts-prevention'],
+  'open-pores-treatment-methods': ['what-is-skin-laser-therapy', 'acne-scar-treatment-guide', 'face-mesotherapy-for-skin'],
+  'nail-fungus-causes-treatment': ['eczema-dry-sensitive-skin', 'gym-plantar-warts-prevention', 'how-to-remove-wart-safely'],
+  'hair-loss-causes-treatment': ['prp-vs-prf-difference', 'what-is-hair-mesotherapy', 'causes-of-hair-loss-in-women'],
   'what-is-skin-laser-therapy': ['acne-scar-treatment-guide', 'melasma-facial-dark-spots', 'hifu-facial-lifting-guide'],
   'zafaranieh-skin-and-hair-clinic-guide': ['zafaranieh-dermatology-clinic-services', 'hair-transplant-aftercare-guide', 'what-is-skin-laser-therapy'],
   'zafaranieh-dermatology-clinic-services': ['zafaranieh-skin-and-hair-clinic-guide', 'eczema-dry-sensitive-skin', 'adult-acne-causes-treatment'],
+  'how-long-does-botox-last': ['botox-vs-filler-comparison', 'how-long-does-lip-filler-last', 'hifu-facial-lifting-guide'],
+  'botox-vs-filler-comparison': ['how-long-does-botox-last', 'how-long-does-lip-filler-last', 'face-mesotherapy-for-skin'],
+  'how-long-does-lip-filler-last': ['botox-vs-filler-comparison', 'how-long-does-botox-last', 'face-mesotherapy-for-skin'],
+  'what-is-hair-mesotherapy': ['prp-vs-prf-difference', 'hair-loss-causes-treatment', 'causes-of-hair-loss-in-women'],
+  'face-mesotherapy-for-skin': ['prp-vs-prf-difference', 'botox-vs-filler-comparison', 'how-long-does-lip-filler-last'],
+  'prp-vs-prf-difference': ['hair-loss-causes-treatment', 'what-is-hair-mesotherapy', 'face-mesotherapy-for-skin'],
+};
+
+const ARTICLE_RELATED_SERVICES: Record<string, string> = {
+  'hair-transplant-aftercare-guide': 'hair-transplant',
+  'how-painful-is-hair-transplant': 'hair-transplant',
+  'natural-hair-transplant-vs-micro-fit': 'hair-transplant',
+  'who-is-a-candidate-for-hair-transplant': 'hair-transplant',
+  'hair-loss-causes-treatment': 'hair-loss-treatment',
+  'causes-of-hair-loss-in-women': 'hair-loss-treatment',
+  'causes-of-hair-loss-in-men': 'hair-loss-treatment',
+  'what-is-hair-mesotherapy': 'mesotherapy-hair',
+  'face-mesotherapy-for-skin': 'mesotherapy-face',
+  'prp-vs-prf-difference': 'prp',
+  'how-long-does-botox-last': 'botox',
+  'botox-vs-filler-comparison': 'botox',
+  'how-long-does-lip-filler-last': 'filler',
+  'hifu-facial-lifting-guide': 'facial-rejuvenation',
+  'open-pores-treatment-methods': 'laser-treatment',
+  'what-is-skin-laser-therapy': 'laser-treatment',
+  'acne-scar-treatment-guide': 'scar-treatment',
+  'adult-acne-causes-treatment': 'acne-treatment',
+  'melasma-facial-dark-spots': 'melasma-treatment',
+  'eczema-dry-sensitive-skin': 'eczema-treatment',
+  'how-to-remove-wart-safely': 'wart-removal',
+  'gym-plantar-warts-prevention': 'wart-removal',
+  'is-mole-removal-safe': 'mole-removal',
+  'zafaranieh-skin-and-hair-clinic-guide': 'hair-transplant',
+  'zafaranieh-dermatology-clinic-services': 'melasma-treatment',
 };
 
 // هر اسلاگ فقط یک بار: نسخه‌ی جدیدتر محتوا را می‌دهد و شناسه‌ی نسخه‌ی پایه برای ترجمه‌ها حفظ می‌شود
 const MERGED_BY_SLUG = new Map<string, Article>();
-for (const article of [...BASE_ARTICLES, ...SEO_ARTICLES, ...ADDITIONAL_SEO_ARTICLES]) {
+for (const article of [...BASE_ARTICLES, ...SEO_ARTICLES, ...ADDITIONAL_SEO_ARTICLES, PRP_PRF_ARTICLE]) {
   const previous = MERGED_BY_SLUG.get(article.slug);
   MERGED_BY_SLUG.set(article.slug, previous ? { ...previous, ...article, id: previous.id } : article);
 }
 
 export const ARTICLES: Article[] = [...MERGED_BY_SLUG.values()].map((article) => ({
   ...article,
-  relatedSlugs: article.relatedSlugs ?? ARTICLE_RELATIONS[article.slug] ?? [],
+  relatedSlugs: ARTICLE_RELATIONS[article.slug] ?? article.relatedSlugs ?? [],
+  relatedServiceSlug: article.relatedServiceSlug ?? ARTICLE_RELATED_SERVICES[article.slug],
 }));

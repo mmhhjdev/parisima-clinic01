@@ -4,13 +4,22 @@ import { assetUrl } from '../lib/assets';
 import { brandAlt } from '../i18n/config';
 import { ARTICLE_INLINE_IMAGES } from '../data/articleImages';
 
-// نمایش **پررنگ** و [متن لینک](https://...) داخل یک بند
+const isSafeHref = (url: string) => /^https?:\/\/[^)\s]+$/.test(url) || /^\/(?!\/)[^)\s]*$/.test(url);
+
+// نمایش **پررنگ** و [متن لینک](...) (داخلی نسبی یا خارجی معتبر) داخل یک بند
 const Inline: React.FC<{ text: string }> = ({ text }) => (
   <>
-    {text.split(/(\*\*.+?\*\*|\[[^\]]+\]\(https?:\/\/[^)\s]+\))/g).map((part, i) => {
+    {text.split(/(\*\*.*?\*\*|\[[^\]]+\]\((?:https?:\/\/|\/(?!\/))[^)\s]*\))/g).map((part, i) => {
       if (part.startsWith('**') && part.endsWith('**')) return <strong key={i} className="font-bold text-slate-900">{part.slice(2, -2)}</strong>;
-      const link = part.match(/^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/);
-      if (link) return <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer" className="text-[#0369A1] underline underline-offset-2 break-all">{link[1]}</a>;
+      const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+      if (link && isSafeHref(link[2])) {
+        const isExternal = /^https?:\/\//.test(link[2]);
+        return isExternal ? (
+          <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer" className="text-[#0369A1] underline underline-offset-2 break-all">{link[1]}</a>
+        ) : (
+          <a key={i} href={link[2]} className="text-[#0369A1] underline underline-offset-2 hover:text-[#0C4A6E] font-medium">{link[1]}</a>
+        );
+      }
       return <React.Fragment key={i}>{part}</React.Fragment>;
     })}
   </>

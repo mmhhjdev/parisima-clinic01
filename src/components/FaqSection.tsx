@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { HelpCircle, ChevronDown } from 'lucide-react';
+import { HelpCircle, ChevronDown, ArrowRight } from 'lucide-react';
 import { useI18n } from '../i18n/LanguageProvider';
+import { faqPath } from '../i18n/config';
+import { pageT } from '../i18n/pages';
 
 export const FaqSection: React.FC = () => {
-  const { t, content } = useI18n();
+  const { t, content, lang } = useI18n();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -40,6 +42,13 @@ export const FaqSection: React.FC = () => {
               </div>
             );
           })}
+        </div>
+
+        <div className="mt-8 text-center">
+          <a href={faqPath(lang)} className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0369A1] hover:text-[#0C4A6E] font-header hover:underline">
+            <span>{pageT(lang, 'viewAllFaq')}</span>
+            <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+          </a>
         </div>
       </div>
     </section>

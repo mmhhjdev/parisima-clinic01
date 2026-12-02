@@ -3,7 +3,7 @@
   "private": true,
   "version": "22.0.0",
   "type": "module",
-  "homepage": "https://mmhhjdev.github.io/parisima-clinic",
+  "homepage": "https://parisima-clinic.ir",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build && tsx scripts/generate-seo.ts",

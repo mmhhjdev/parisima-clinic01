@@ -103,7 +103,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
           return { title: `${pageT(lang, 'servicesTitle')} | ${content.clinic.shortName}`, description: pageT(lang, 'servicesDesc') };
         case 'service':
           return service
-            ? { title: `${service.title} | ${content.clinic.shortName}`, description: service.shortDescription }
+            ? { title: service.seoTitle ?? `${service.title} | ${content.clinic.shortName} ${pageT(lang, 'svcCity')}`, description: service.metaDescription ?? service.shortDescription }
             : { title: t('seo.title'), description: t('seo.description') };
         case 'about':
           return { title: `${pageT(lang, 'aboutTitle')} | ${content.clinic.shortName}`, description: pageT(lang, 'aboutDesc') };

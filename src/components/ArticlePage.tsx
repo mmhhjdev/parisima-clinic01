@@ -1,9 +1,11 @@
 import React from 'react';
-import { Calendar, Clock, User, ArrowLeft, MessageSquare } from 'lucide-react';
+import { Calendar, Clock, User, ArrowLeft, ArrowRight, MessageSquare } from 'lucide-react';
 import { useI18n } from '../i18n/LanguageProvider';
 import { ArticleBody } from './ArticleBody';
 import { assetUrl } from '../lib/assets';
-import { articlePath, articlesIndexPath, brandAlt, homePath } from '../i18n/config';
+import { trackBookingOpen } from '../lib/analytics';
+import { articlePath, articlesIndexPath, brandAlt, homePath, servicePath } from '../i18n/config';
+import { pageT } from '../i18n/pages';
 import type { Article } from '../types';
 
 interface ArticlePageProps {
@@ -18,6 +20,9 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ article, onOpenBooking
     ? article.relatedSlugs.map((slug) => content.articles.find((item) => item.slug === slug)).filter((item): item is Article => Boolean(item))
     : content.articles.filter((a) => a.slug !== article.slug)
   ).slice(0, 3);
+  const relatedService = article.relatedServiceSlug
+    ? content.services.find((s) => s.slug === article.relatedServiceSlug)
+    : undefined;
   const home = homePath(lang);
 
   return (
@@ -52,6 +57,23 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ article, onOpenBooking
 
         <ArticleBody content={article.content} articleSlug={article.slug} />
 
+        {relatedService && (
+          <div className="mt-10 p-5 rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <span className="text-[11px] font-bold text-[#0369A1] font-header">{pageT(lang, 'relatedService')}</span>
+              <h2 className="font-header text-base font-black text-[#0F172A] mt-1">{relatedService.title}</h2>
+              <p className="font-sans text-xs text-slate-600 mt-1">{relatedService.shortDescription}</p>
+            </div>
+            <a
+              href={servicePath(lang, relatedService.slug)}
+              className="font-header px-4 py-2.5 rounded-xl bg-white hover:bg-[#0C4A6E] text-[#0C4A6E] hover:text-white border border-[#BAE6FD] text-xs font-bold inline-flex items-center gap-1.5 shrink-0 transition-colors"
+            >
+              <span>{pageT(lang, 'viewService')}</span>
+              <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
+            </a>
+          </div>
+        )}
+
         <div className="mt-12 p-6 rounded-2xl bg-gradient-to-r from-[#0C4A6E] to-[#0F172A] text-white flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             <h2 className="font-header text-base sm:text-lg font-black">{t('article.ctaTitle')}</h2>
@@ -59,7 +81,7 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ article, onOpenBooking
           </div>
           <button
             type="button"
-            onClick={onOpenBooking}
+            onClick={() => { trackBookingOpen('article_cta', article.relatedServiceSlug); onOpenBooking(); }}
             className="font-header px-6 py-3 rounded-xl bg-[#0369A1] hover:bg-[#0369A1] text-white text-xs font-bold flex items-center gap-2 shrink-0 cursor-pointer"
           >
             <MessageSquare className="w-4 h-4" />

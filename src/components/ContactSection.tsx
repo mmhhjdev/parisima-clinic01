@@ -1,7 +1,8 @@
 import React from 'react';
-import { trackEvent } from '../lib/analytics';
+import { trackBookingOpen, trackEvent } from '../lib/analytics';
 import { MapPin, Phone, MessageSquare, Clock, ExternalLink, Calendar } from 'lucide-react';
 import { useI18n } from '../i18n/LanguageProvider';
+import { CLINIC_GEO, clinicMapsUrl } from '../i18n/config';
 
 interface ContactSectionProps {
   onOpenBooking: () => void;
@@ -10,9 +11,9 @@ interface ContactSectionProps {
 export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenBooking }) => {
   const { t, content, lang } = useI18n();
   const clinic = content.clinic;
-  const lat = 35.80345;
-  const lng = 51.42035;
-  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+  const lat = CLINIC_GEO?.latitude ?? 35.803444;
+  const lng = CLINIC_GEO?.longitude ?? 51.420361;
+  const googleMapsUrl = clinicMapsUrl(clinic.addressShort + ' ' + clinic.name);
   const waMessage = encodeURIComponent(t('float.waMsg'));
   const whatsappUrl1 = `https://wa.me/${clinic.mobile1.replace(/^0/, '98')}?text=${waMessage}`;
 
@@ -131,7 +132,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenBooking })
           </div>
           <button
             type="button"
-            onClick={onOpenBooking}
+            onClick={() => { trackBookingOpen('contact'); onOpenBooking(); }}
             className="font-header px-6 py-3 rounded-xl bg-[#0369A1] hover:bg-[#0369A1] text-white text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer"
           >
             <Calendar className="w-4 h-4 text-white" />
